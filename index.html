@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daily Routine</title>
+<meta name="description" content="A private daily routine, workout and stretch tracker that lives on your phone.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#BCDDF2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17304D" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Routine">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="view" tabindex="-1"><p class="loading">Opening your routine. If this stays here, close the app and open it again.</p></main>
+<div id="bar" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<nav id="tabs" aria-label="Main">
+  <button data-tab="today"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="4.5"/><path d="M12 3v2.5M4.2 7.2l1.8 1.6M19.8 7.2 18 8.8M2.5 21h19M2.5 14.5H5M19 14.5h2.5"/></svg>Today</button>
+  <button data-tab="workout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20.5h10a2 2 0 0 0 2-2V11a7 7 0 0 0-14 0v7.500a2 2 0 0 0 2 2ZM9.500 4.500V4a2.500 2.500 0 0 1 5 0v.5M8.500 20.500V15h7v5.500M9 10h6"/></svg>Workout</button>
+  <button data-tab="stretch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="17.500" cy="6" r="2.200"/><path d="M3 20h18M4 20l3-8 7-2.500 2.500 4.500M14 9.500 20 13M7 12l4.500 3.500L10 20"/></svg>Stretch</button>
+  <button data-tab="progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.500h18M6 20v-6M12 20V5M18 20v-9"/></svg>Progress</button>
+</nav>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
