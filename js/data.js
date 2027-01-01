@@ -1,0 +1,171 @@
+// Everything the app says and prescribes. No rules here, only content.
+
+export const START = '2027-01-04'; // a Monday
+export const STEP_GOAL = 10000;
+export const STEP_KEEP = 7000;
+export const REST_SECONDS = 90;
+export const CYCLE = ['A', 'B', 'C', 'D'];
+
+// The day, in order. `train` / `rest` say how each kind of day shows the item.
+export const CHECKLIST = [
+  { id: 'water', train: ['Drink water', ''], rest: ['Drink water', ''] },
+  { id: 'walk', train: ['Sun walk', '30 min'], rest: ['Morning walk', '45 min'] },
+  { id: 'workout', train: ['Workout', ''], rest: null },
+  { id: 'stretch', train: ['Stretch', '10 min'], rest: ['Stretch', '10 min'] },
+  { id: 'breakfast', train: ['High-protein breakfast', ''], rest: ['High-protein breakfast', ''] },
+  { id: 'lunchwalk', train: ['Walk after lunch', '15 min'], rest: ['Walk after lunch', '15 min'] },
+  { id: 'dinnerwalk', train: ['Walk after dinner', '20 min'], rest: ['Walk after dinner', '20 min'] },
+  { id: 'bed', train: ['In bed by 10:30', ''], rest: ['In bed by 10:30', ''] },
+];
+
+// unit: 'reps' or 'sec'. side: null, 'leg' or 'side'.
+export const EXERCISES = {
+  pushup: { name: 'Push-ups', unit: 'reps', side: null,
+    cue: 'Hands a little wider than your shoulders, body in one straight line. Lower your chest close to the floor, then push up.',
+    harder: 'Lower for 3 seconds each rep, or wear a light backpack.' },
+  row: { name: 'Backpack rows', unit: 'reps', side: null,
+    cue: 'Hinge at the hips with a flat back. Pull the loaded backpack to your lower ribs, pause, then lower it slowly.',
+    harder: 'Add a book or a water bottle to the backpack.' },
+  pike: { name: 'Pike push-ups', unit: 'reps', side: null,
+    cue: 'Hips high, like an upside-down V. Lower the top of your head towards the floor between your hands, then press back up.',
+    harder: 'Put your feet on a low, sturdy step, or lower for 3 seconds.' },
+  pullup: { name: 'Pull-ups', unit: 'reps', side: null,
+    cue: 'Start from a full hang. Pull until your chin is over the bar, then lower under control.',
+    harder: 'Pause for 1 second at the top, or wear a light backpack.' },
+  negative: { name: 'Negatives', unit: 'reps', side: null,
+    cue: 'Step up so your chin is over the bar, then lower yourself for 3 to 5 seconds until your arms are straight.',
+    harder: 'Lower for longer, up to 8 seconds, or try a full pull-up first.' },
+  lateral: { name: 'Lateral raises', unit: 'reps', side: null,
+    cue: 'Hold light weights such as water bottles. Raise your arms out to shoulder height with soft elbows, then lower slowly.',
+    harder: 'Use slightly heavier bottles, or pause for 1 second at the top.' },
+  legraise: { name: 'Lying leg raises', unit: 'reps', side: null,
+    cue: 'Lie on your back and keep your lower back pressed down. Raise your legs, then lower them only as far as your back stays flat.',
+    harder: 'Lower for 3 seconds, or keep your legs straighter.' },
+  bulgarian: { name: 'Bulgarian split squats', unit: 'reps', side: 'leg',
+    cue: 'Back foot on a sturdy chair or sofa. Drop straight down until your front thigh is about level, then push through your front foot.',
+    harder: 'Wear a backpack, or lower for 3 seconds.' },
+  sldeadlift: { name: 'Single-leg Romanian deadlifts', unit: 'reps', side: 'leg',
+    cue: 'Stand on one leg with a soft knee. Push your hips back with a flat back while the other leg rises behind you. Touch a wall if you wobble.',
+    harder: 'Hold a loaded backpack, or add a little weight to it.' },
+  bpsquat: { name: 'Backpack squats', unit: 'reps', side: null,
+    cue: 'Wear the backpack. Take 3 seconds to go down, keep your heels on the floor, then stand up.',
+    harder: 'Add weight to the backpack, or pause for 2 seconds at the bottom.' },
+  slidecurl: { name: 'Sliding leg curls', unit: 'reps', side: null,
+    cue: 'Lie on your back with your heels on a towel on a smooth floor. Lift your hips, slide your heels away, then pull them back.',
+    harder: 'Slide out for 3 seconds, or use one leg on the way out.' },
+  calf: { name: 'Single-leg calf raises', unit: 'reps', side: 'leg',
+    cue: 'Stand with the ball of one foot on a step and hold something steady. Rise all the way up, then lower your heel below the step.',
+    harder: 'Pause for 2 seconds at the top, or hold a backpack.' },
+  sideplank: { name: 'Side plank', unit: 'sec', side: 'side',
+    cue: 'Elbow under your shoulder, body in a straight line, hips up. Keep breathing.',
+    harder: 'Raise your top leg, or wear a light backpack against your hip.' },
+  decline: { name: 'Decline push-ups', unit: 'reps', side: null,
+    cue: 'Feet on a sturdy chair or step, hands on the floor, body in one straight line. Lower your chest, then push up.',
+    harder: 'Raise your feet a little higher, or lower for 3 seconds.' },
+  diamond: { name: 'Diamond push-ups', unit: 'reps', side: null,
+    cue: 'Hands close together under your chest. Keep your elbows near your sides as you lower and push up.',
+    harder: 'Lower for 3 seconds, or pause for 1 second at the bottom.' },
+  curl: { name: 'Backpack curls', unit: 'reps', side: null,
+    cue: 'Hold the backpack by its top handle or straps. Curl it up without swinging, then lower it slowly.',
+    harder: 'Add a book or a water bottle to the backpack.' },
+  plank: { name: 'Plank', unit: 'sec', side: null,
+    cue: 'Elbows under your shoulders, body straight, stomach and glutes tight. Keep breathing.',
+    harder: 'Move your elbows a little further forward, or lift one foot at a time.' },
+  lunge: { name: 'Reverse lunges', unit: 'reps', side: 'leg',
+    cue: 'Step back and lower until both knees are bent to about 90 degrees. Push through your front foot to stand.',
+    harder: 'Wear a loaded backpack, or lower for 3 seconds.' },
+  hipthrust: { name: 'Single-leg hip thrusts', unit: 'reps', side: 'leg',
+    cue: 'Upper back on a sofa edge, one foot on the floor. Drive your hips up until they are level with your chest, and squeeze at the top.',
+    harder: 'Pause for 2 seconds at the top, or rest a backpack on your hips.' },
+  heelsquat: { name: 'Heels-raised squats', unit: 'reps', side: null,
+    cue: 'Heels on a thin book or a folded towel that will not slip. Sit straight down with your chest up, then stand.',
+    harder: 'Wear a backpack, or go down for 3 seconds.' },
+  deadbug: { name: 'Dead bug', unit: 'reps', side: 'side',
+    cue: 'Lie on your back with arms up and knees over your hips. Lower the opposite arm and leg slowly while your lower back stays down.',
+    harder: 'Straighten your leg fully, or take 4 seconds on the way down.' },
+};
+
+// ex: the exercise, or the choices for it. sets, low, high as prescribed.
+const x = (ex, sets, low, high) => ({ options: [].concat(ex), sets, low, high });
+export const WORKOUTS = {
+  A: { focus: 'Upper body', items: [
+    x('pushup', 4, 8, 20), x('row', 4, 10, 20), x('pike', 3, 6, 15),
+    x(['pullup', 'negative'], 3, 3, 10), x('lateral', 3, 12, 25), x('legraise', 3, 8, 15)] },
+  B: { focus: 'Lower body', items: [
+    x('bulgarian', 4, 8, 15), x('sldeadlift', 3, 8, 15), x('bpsquat', 3, 10, 20),
+    x('slidecurl', 3, 6, 15), x('calf', 5, 10, 25), x('sideplank', 3, 20, 45)] },
+  C: { focus: 'Upper body', items: [
+    x(['pullup', 'negative'], 4, 3, 10), x('decline', 4, 8, 20), x('row', 3, 10, 20),
+    x('diamond', 3, 6, 15), x('lateral', 3, 12, 25), x('curl', 3, 10, 20), x('plank', 3, 30, 60)] },
+  D: { focus: 'Lower body', items: [
+    x('lunge', 4, 10, 15), x('hipthrust', 4, 8, 20), x('heelsquat', 3, 10, 20),
+    x('slidecurl', 3, 6, 15), x('calf', 5, 10, 25), x('deadbug', 3, 8, 12)] },
+};
+
+export const STRETCH_READY = 5; // seconds to change position
+const both = (s) => [{ ...s, side: 'Left side' }, { ...s, side: 'Right side' }];
+export const STRETCHES = [
+  { name: 'Cat-cow', amount: '8 reps', seconds: 48, reps: 8,
+    cue: 'On hands and knees. Breathe in and let your belly drop, breathe out and round your back.' },
+  ...both({ name: "World's greatest stretch", amount: '3 each side', seconds: 30, reps: 3,
+    cue: 'Long lunge, with the named leg in front and both hands on the floor. Turn towards that leg, reach the arm on that side up, then return.' }),
+  ...both({ name: 'Hip flexor', amount: '45 sec each side', seconds: 45,
+    cue: 'Kneel with the named knee on the floor. Tuck your hips under and lean forward gently.' }),
+  ...both({ name: 'Hamstring', amount: '45 sec each side', seconds: 45,
+    cue: 'Put the named heel out in front with that leg nearly straight. Hinge forward at the hips with a flat back.' }),
+  ...both({ name: 'Figure-4', amount: '45 sec each side', seconds: 45,
+    cue: 'Lie on your back. Cross the named ankle over the other knee, hold behind the uncrossed thigh and pull it towards you.' }),
+  ...both({ name: 'Wall calf', amount: '30 sec each side', seconds: 30,
+    cue: 'Hands on a wall, the named leg back with its heel down and knee straight. Lean in.' }),
+  { name: 'Doorway chest', amount: '45 sec', seconds: 45,
+    cue: 'Forearms on the door frame, elbows at shoulder height. Step through gently until your chest stretches.' },
+  { name: "Child's pose with side reach", amount: '60 sec', seconds: 60, switchAt: 30,
+    cue: 'Sit back on your heels with arms forward, and walk both hands to the left.',
+    switchCue: 'Now walk both hands to the right.' },
+];
+
+// One a day, gentle, nothing that adds training load. Only ever add to the end.
+export const BONUS = [
+  ['b01', 'Drink one extra glass of water'],
+  ['b02', 'Read 5 pages of a book'],
+  ['b03', 'Balance on each foot for 30 seconds, next to a wall'],
+  ['b04', 'Eat one extra portion of vegetables'],
+  ['b05', 'Write down 3 things that went well today'],
+  ['b06', 'Take 10 slow, deep breaths'],
+  ['b07', 'Put your phone in another room for 30 minutes'],
+  ['b08', 'Text or call someone you like'],
+  ['b09', 'Roll your shoulders slowly 10 times each way'],
+  ['b10', 'Tidy one small surface for 5 minutes'],
+  ['b11', 'Eat a piece of fruit'],
+  ['b12', "Lay out tomorrow's clothes tonight"],
+  ['b13', 'Stand up and move for 2 minutes every hour this afternoon'],
+  ['b14', 'Turn off screens 20 minutes before bed'],
+  ['b15', 'Eat one meal slowly, without a screen'],
+  ['b16', 'Make 10 slow ankle circles with each foot'],
+  ['b17', 'Listen to one album or playlist just for fun'],
+  ['b18', 'Spend 5 minutes outside without your phone'],
+  ['b19', 'Swap one sugary drink for water'],
+  ['b20', 'Plan tomorrow in 3 short lines'],
+  ['b21', 'Sit quietly for 3 minutes'],
+  ['b22', 'Say thank you to someone and mean it'],
+  ['b23', 'Turn your head slowly side to side 5 times'],
+  ['b24', 'Fill a water bottle and keep it in sight'],
+  ['b25', 'Delete 10 photos you do not need'],
+  ['b26', 'Take a new route on one of your walks'],
+  ['b27', 'Have a protein-rich snack'],
+  ['b28', 'Dim the lights an hour before bed'],
+  ['b29', 'Learn one new word or fact'],
+  ['b30', 'Open a window for 10 minutes of fresh air'],
+  ['b31', 'Open and close your hands 20 times, slowly'],
+  ['b32', 'Write down one thing you are looking forward to'],
+  ['b33', 'Do one small task you have been putting off'],
+  ['b34', 'Write one line about how today felt'],
+  ['b35', 'Notice 5 things you can see on a walk'],
+  ['b36', 'Add a handful of nuts, seeds or beans to a meal, if they suit you'],
+  ['b37', 'Sit tall and relax your jaw for 1 minute'],
+  ['b38', 'Put 5 things back where they belong'],
+  ['b39', 'Read instead of scrolling for 10 minutes'],
+  ['b40', 'Look at something far away for 20 seconds, 5 times today'],
+  ['b41', 'Cook or prepare one simple thing for tomorrow'],
+  ['b42', 'Give someone a real compliment'],
+].map(([id, text]) => ({ id, text }));
